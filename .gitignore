@@ -5,7 +5,7 @@ node_modules/
 # Variáveis de ambiente e segredos
 .env
 .env.*
-
+.vercel
 
 # Builds
 dist/
