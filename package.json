@@ -1,0 +1,20 @@
+{
+  "name": "vitrine-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm --prefix backend/api run dev",
+    "dev:web": "npm --prefix frontend run dev",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm --prefix backend/api run db:migrate",
+    "db:seed": "npm --prefix backend/api run db:seed",
+    "test": "npm --prefix backend/api test",
+    "build": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "latest"
+  }
+}

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS assinantes_newsletter (
+    id_assinante BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email VARCHAR(150) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+    consentido_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_email_lower
+    ON assinantes_newsletter (LOWER(email));
